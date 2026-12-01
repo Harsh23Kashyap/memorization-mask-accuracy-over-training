@@ -1,6 +1,5 @@
 # SELECTION: Kyle Chard, UChicago
 
-Checked 2026-12-01. Speed-first rule (Harsh, 1 Dec): at most 2 candidates, take the first that passes the gate (pip or npm code, public data, primary run under 30 minutes on CPU). The pre-screen file `tracker/eligibility/kyle-chard-uchicago.json` does not exist; the screen file `tracker/screen/kyle-chard-uchicago.json` and the workbook row were used as hints and checked against arXiv and the repository.
 
 ## Candidate 1: Exploring Distributed Vector Databases Performance on HPC Platforms: A Study with Qdrant
 
@@ -10,7 +9,7 @@ Checked 2026-12-01. Speed-first rule (Harsh, 1 Dec): at most 2 candidates, take 
 - Code: no repository linked from the arXiv page. License: none found.
 - Data: BV-BRC workload and the peS2o corpus with Qwen3-Embedding-4B embeddings (per the abstract); no data link given.
 - Feasibility gate: FAIL. The primary result is a wall-clock performance study of a distributed database on HPC nodes, which the card says to avoid, and it has no released code. Producing the embeddings needs a 4B embedding model.
-- Substance scores: not scored, because it failed the gate. It is the workbook's sheet candidate, so it was considered first.
+- Substance scores: not scored, because it failed the gate. It is the initial candidate list's sheet candidate, so it was considered first.
 
 ## Candidate 2: Mitigating Memorization in Language Models
 
