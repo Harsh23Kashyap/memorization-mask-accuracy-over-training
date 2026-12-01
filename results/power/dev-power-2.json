@@ -1,0 +1,15 @@
+{
+ "dev_units": 9,
+ "dev_delta_mean": 10.527,
+ "dev_delta_ci95": [
+  0.111,
+  20.942
+ ],
+ "dev_delta_sd": 13.55,
+ "half_width_target": 3.5,
+ "cohort_needed": 58,
+ "eval_units_available": 63,
+ "feasible": true,
+ "dev_subnet_change_mean": -10.285,
+ "dev_balanced_change_mean": 0.242
+}

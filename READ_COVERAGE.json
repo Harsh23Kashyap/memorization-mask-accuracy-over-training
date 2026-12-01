@@ -1,0 +1,102 @@
+{
+ "paper": {
+  "title": "Mitigating Memorization in Language Models",
+  "version": "arXiv 2410.02159v3",
+  "url": "https://arxiv.org/abs/2410.02159",
+  "pdf_sha256": "559e921589b47d4f3694bff056254f3d7fbcb23e16430863a9bf00b2ab9e7bbf"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Memorization in Language Models",
+  "3 Memorization Mitigation Methods",
+  "6 Can Machine Unlearning Curb Memorization After Training?",
+  "6.1 Model Size, Model Training Time, Dataset Size",
+  "7 Mitigating Memorization in Production-Grade Models (skim)",
+  "9 Conclusions",
+  "Table 1 (4-layer math model)",
+  "Table 2 (4-layer language model)",
+  "Appendix A.1.1 TinyMem math models",
+  "Appendix A.1 context length limitation",
+  "Appendix unlearning hyper-parameter search and selection"
+ ],
+ "pages_total": 44,
+ "pages_read": 13,
+ "pages_skimmed": 31,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  17,
+  18,
+  30
+ ],
+ "figures_total": 22,
+ "figures_inspected": [
+  "Figure 1 (p2, text and caption)",
+  "Figure 2 (p5, caption)",
+  "Figure 3 (p8, page image)",
+  "Table 1 (p6, LaTeX source)",
+  "Table 2 (p6, LaTeX source)"
+ ],
+ "code": {
+  "repo": "https://github.com/msakarvadia/memorization",
+  "commit": "dea3ee032dfc7e6f59bd4b0570fc719488587158",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "README.md",
+    "lines": 120,
+    "note": "read in full"
+   },
+   {
+    "path": "LICENSE",
+    "lines": 21
+   },
+   {
+    "path": "requirements.txt",
+    "lines": 84
+   },
+   {
+    "path": "src/localize/weight/random_subnet_greedy.py",
+    "lines": 104
+   },
+   {
+    "path": "src/memorization_in_toy_models.py",
+    "lines": 861,
+    "note": "file has 861 lines; only argument defaults and model config were read via grep"
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "src/localize/prod_grade.py",
+   "reason": "Pythia 2.8B/6.9B path; not reproduced on CPU"
+  },
+  {
+   "path": "scripts/parsl_localize_nersc.py",
+   "reason": "NERSC cluster launcher"
+  },
+  {
+   "path": "utils/",
+   "reason": "regularizers not reproduced"
+  },
+  {
+   "path": "src/localize/neuron/",
+   "reason": "neuron methods not on the reproduced code path"
+  }
+ ],
+ "open_questions": [
+  "Which mask ratio, epochs and loss_weight gave the Table 1 BalancedSubnet backdoor row (0.00 % memorized, 96.79 % accuracy); figs/csv may hold it.",
+  "Wall time per training epoch on this laptop's CPU for a 4-layer, n_embed 128 model on 27000 samples (needs a timed preflight).",
+  "Whether released TinyMem checkpoints exist, which would skip training."
+ ]
+}

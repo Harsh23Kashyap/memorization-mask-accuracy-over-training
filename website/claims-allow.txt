@@ -1,0 +1,4 @@
+# Structural numbers only: the citation year, the arXiv id and the CC BY license version
+2025
+2410.02159
+4.0

@@ -1,0 +1,152 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/rerun-1/cohort.csv": "7bb5417bc0f9c8289b0d20e336dbf10e7f6ce3d5e12f5efecede68acef82ddfc",
+  "results/rerun-1/primary.json": "f11f8c103bf0f9b4fb5931b352be4fc97c70da3693aa7304bbbbe73a6ee1368d",
+  "private/upstream/memorization/figs/csv/math_bd_localization.csv": "6f0a312b8d370e055960d0df7d7ced37ab657bdb2e4f8ea3ab2bbd48eb62ebe7"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "raw CSV sha256",
+   "ok": true,
+   "detail": "6f0a312b8d370e055960d0df7d7ced37ab657bdb2e4f8ea3ab2bbd48eb62ebe7"
+  },
+  {
+   "name": "no duplicate method rows in raw subset",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "eligible unit count is 63",
+   "ok": true,
+   "detail": "63 complete eligible units"
+  },
+  {
+   "name": "cohort size is 58",
+   "ok": true,
+   "detail": "58 rows"
+  },
+  {
+   "name": "cohort membership and order match the sealed draw",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no development slice unit in cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no duplicate unit in cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cohort values match raw CSV",
+   "ok": true,
+   "detail": "max abs error 7.11e-15"
+  },
+  {
+   "name": "identity delta = gap_late - gap_early",
+   "ok": true,
+   "detail": "7.11e-15"
+  },
+  {
+   "name": "identity delta = balanced_change - subnet_change",
+   "ok": true,
+   "detail": "3.55e-15"
+  },
+  {
+   "name": "n_units",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mean_delta",
+   "ok": true,
+   "detail": "10.651569571988336"
+  },
+  {
+   "name": "ci95",
+   "ok": true,
+   "detail": "[4.9768233333193015, 16.32631581065737]"
+  },
+  {
+   "name": "verdict",
+   "ok": true,
+   "detail": "supported"
+  },
+  {
+   "name": "mechanism means and CIs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mechanism holds flag",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sign test counts",
+   "ok": true,
+   "detail": "33 positive, 25 negative of 58"
+  },
+  {
+   "name": "sign test p",
+   "ok": true,
+   "detail": "0.358143301806138"
+  },
+  {
+   "name": "per-setting means",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "input hash recorded",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder cohort rows",
+   "rejected": true
+  },
+  {
+   "name": "score change in one unit (consistent across columns)",
+   "rejected": true
+  },
+  {
+   "name": "membership change: swap one cohort unit for an excluded one",
+   "rejected": true
+  },
+  {
+   "name": "label flip: swap Subnet and BalancedSubnet in one unit",
+   "rejected": true
+  },
+  {
+   "name": "label flip: verdict changed in primary.json",
+   "rejected": true
+  },
+  {
+   "name": "score change: primary mean_delta off by 1e-6",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 10.651569571988336,
+  "ci95": [
+   4.9768233333193015,
+   16.32631581065737
+  ],
+  "verdict": "supported",
+  "n_units": 58,
+  "sign_test": [
+   33,
+   25,
+   0.358143301806138
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-018-bench"],
+  "steps": [
+    {"name": "switch to multiplicative math, 2 layers", "actions": [{"click": "#settings button[data-setting='mult-2']"}], "expect": [{"text": ["#unit-title", "Multiplicative math, 2 layers, 3000 backdoor samples, seed 0"]}, {"text": ["#chart-cap", "mean Delta −3\\.49"]}]},
+    {"name": "select unit 20000 samples seed 3", "actions": [{"click": "#units button[data-unit='mult-2-20000-s3']"}], "expect": [{"text": ["#unit-facts", "−7\\.52 points"]}, {"text": ["#unit-title", "20000 backdoor samples, seed 3"]}]},
+    {"name": "compare with increment math 8 layers 10000 seed 3", "actions": [{"select": ["#compare", "increment-8-10000-s3"]}], "expect": [{"text": ["#compare-table", "54\\.14 points"]}]},
+    {"name": "open methods and limits", "actions": [{"click": ".notes details:first-of-type summary"}], "expect": [{"visible": ".notes details:first-of-type .body"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

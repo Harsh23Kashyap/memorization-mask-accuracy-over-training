@@ -1,0 +1,43 @@
+{
+ "n_units": 58,
+ "primary": {
+  "mean_delta": 10.651569571988336,
+  "ci95": [
+   4.9768233333193015,
+   16.32631581065737
+  ],
+  "verdict": "supported"
+ },
+ "mechanism_check": {
+  "subnet_change_mean": -10.224406945294348,
+  "subnet_change_ci95": [
+   -15.970361091508032,
+   -4.478452799080665
+  ],
+  "balanced_change_mean": 0.42716262669398963,
+  "balanced_change_ci95": [
+   0.10553884722987977,
+   0.7487864061580995
+  ],
+  "holds": true
+ },
+ "secondary": {
+  "sign_test": {
+   "positive": 33,
+   "negative": 25,
+   "p": 0.358143301806138
+  },
+  "per_setting_mean_delta": {
+   "increment-2": 9.287894144654274,
+   "increment-4": 10.971793681383133,
+   "increment-8": 11.046593851513324,
+   "increment-16": 17.937640324234962,
+   "mult-2": -3.492430597543718,
+   "mult-8": 9.49155680835248,
+   "mult-16": 18.311117291450504
+  }
+ },
+ "evidence": "actual local execution",
+ "ran_at": "2026-12-01T13:20:29+0530",
+ "input_sha256": "6f0a312b8d370e055960d0df7d7ced37ab657bdb2e4f8ea3ab2bbd48eb62ebe7"
+}
