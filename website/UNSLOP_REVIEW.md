@@ -31,6 +31,7 @@ QA after the fixes: 40 passed, 0 failed (qa/qa-report.json); earlier failing run
 - Moved the chart's vertical-axis label inside the plot bounds. At 320, 390, 768, 1024, and 1440 CSS pixels, the label is within the SVG and the page has no horizontal overflow.
 - Fresh axe-core checks at those widths found zero WCAG 2.1 A/AA violations. Axe left SVG contrast for manual review because it could not determine the chart background. The charts have descriptive labels and captions.
 - The comparison wrapper is an explicitly named group, so its adjacent heading labels the two-value comparison in the accessibility tree.
+- The setting labels now wrap when the page is viewed at 250% text size. Checks at 200% and 250% at 390px and 320px found no horizontal overflow in light or dark mode.
 - Reduced-motion behavior remains user-triggered playback only. Playback controls are hidden when reduced motion is enabled. The mode was also checked through browser media emulation.
 - Local interaction checks covered all seven settings, the unit list, the comparison selector, play/pause, six disclosures, and the case-note export. The export checker accepted the saved note.
 - The public projection and study results were not changed. `npm run build` still requires the private pinned upstream CSV. The checked-in projection builds with `npx vite build`, and `npm run check` passed.
