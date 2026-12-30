@@ -22,3 +22,16 @@ Method: Unslop by Damir Sokolovsky (CC BY 4.0, commit 620163e), references/signs
 - The phone page at 250 % text is 43732 px tall, because all copy and the 9-unit list stay on the page; QA's squeezed-column and overflow checks pass.
 
 QA after the fixes: 40 passed, 0 failed (qa/qa-report.json); earlier failing runs are in qa/history/.
+
+## December 30 review
+
+- Put the finding and the unit bench ahead of the longer paper and study notes. The two background sections remain available in closed disclosures.
+- Tightened the opening explanation while preserving the comparison, epoch range, units, confidence interval, control result, and the negative 2-layer setting.
+- Kept one mobile path to the bench. The lead-area button is hidden on narrow screens, where the existing mobile jump link appears below the title.
+- Moved the chart's vertical-axis label inside the plot bounds. At 320, 390, 768, 1024, and 1440 CSS pixels, the label is within the SVG and the page has no horizontal overflow.
+- Fresh axe-core checks at those widths found zero WCAG 2.1 A/AA violations. Axe left SVG contrast for manual review because it could not determine the chart background. The charts have descriptive labels and captions.
+- The comparison wrapper is an explicitly named group, so its adjacent heading labels the two-value comparison in the accessibility tree.
+- Reduced-motion behavior remains user-triggered playback only. Playback controls are hidden when reduced motion is enabled. The mode was also checked through browser media emulation.
+- Local interaction checks covered all seven settings, the unit list, the comparison selector, play/pause, six disclosures, and the case-note export. The export checker accepted the saved note.
+- The public projection and study results were not changed. `npm run build` still requires the private pinned upstream CSV. The checked-in projection builds with `npx vite build`, and `npm run check` passed.
+- Screenshots from this pass are in `qa/screenshots/refresh-2026-12-30/`.

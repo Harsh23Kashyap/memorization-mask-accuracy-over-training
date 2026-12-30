@@ -25,5 +25,5 @@ export function slope(units: Unit[], chosen: string, compare: string | null, tit
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><title>${title}</title>` + grid +
     `<line class="axis" x1="${L}" x2="${L}" y1="${T}" y2="${B}"/><line class="axis" x1="${R}" x2="${R}" y1="${T}" y2="${B}"/>` +
     `<text class="axis-label" x="${L}" y="${H - 16}" text-anchor="middle">epoch 50</text><text class="axis-label" x="${R}" y="${H - 16}" text-anchor="middle">epoch 500</text>` +
-    `<text class="axis-label" x="${L - 8}" y="12" text-anchor="end">gap, points</text>` + lines + `</svg>`;
+    `<text class="axis-label" x="${L + 4}" y="12" text-anchor="start">gap, points</text>` + lines + `</svg>`;
 }

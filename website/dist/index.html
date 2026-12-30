@@ -7,10 +7,10 @@
   <meta name="color-scheme" content="light dark">
   <title>Does the BalancedSubnet lead grow with training? A study of Mitigating Memorization in Language Models</title>
   <meta name="description" content="An independent study of the released backdoor results from Mitigating Memorization in Language Models: does BalancedSubnet's accuracy lead over Subnet grow between training epoch 50 and 500?">
-  <script type="module" crossorigin src="/memorization-mask-accuracy-over-training/assets/main-DJnjv1mn.js"></script>
-  <link rel="stylesheet" crossorigin href="/memorization-mask-accuracy-over-training/assets/main-ZqQmM5B7.css">
-<link rel="stylesheet" href="/memorization-mask-accuracy-over-training/mobile-case-access.css">
-<script defer src="/memorization-mask-accuracy-over-training/mobile-case-access.js" data-case-href="#bench" data-case-label="Open the unit bench"></script>
+<link rel="stylesheet" href="./mobile-case-access.css">
+<script defer src="./mobile-case-access.js" data-case-href="#bench" data-case-label="Open the unit bench"></script>
+  <script type="module" crossorigin src="./assets/main-dm07ikQ4.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-feJ7uFK1.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -27,10 +27,10 @@
     <div id="app" hidden>
       <section class="lead" aria-label="Question, finding and a saved example">
         <div class="lead-text">
-          <p class="question">The paper shows that BalancedSubnet removes a planted backdoor from a small math model and keeps its accuracy, while Subnet, the same method without a clean-data loss term, loses accuracy. We asked whether that lead depends on how long the model trained before unlearning.</p>
-          <h2 class="h-small">Finding, epoch 50 against epoch 500, released backdoor results</h2>
+          <p class="question">The paper reports that BalancedSubnet removes a planted backdoor from a small math model while retaining accuracy. Subnet uses the same mask without a clean-data loss term, and its accuracy falls. We asked whether that difference changes with training length.</p>
+          <h2 class="h-small">Finding across the released backdoor results</h2>
           <p class="finding" id="finding"></p>
-          <h2 class="h-small">Control, Subnet's own accuracy change over the same span</h2>
+          <h2 class="h-small">Control: Subnet's accuracy change</h2>
           <p id="control"></p>
           <p class="caveat" id="caveat"></p>
           <p class="actions"><a class="button primary" href="#bench">Open the unit bench</a></p>
@@ -42,42 +42,9 @@
         </figure>
       </section>
 
-      <section class="half paper" aria-labelledby="paper-h">
-        <h2 id="paper-h">The paper</h2>
-        <div class="cols">
-          <div>
-            <h3>What it set out to do</h3>
-            <p>Language models can memorize training sequences word for word, including planted backdoors: a trigger in the prompt that makes the model output a fixed sequence. The paper compares regularizers, fine-tuning and unlearning methods that remove memorized sequences after training, on small TinyMem models where the memorized data is known, and checks that the model still does its task.</p>
-            <h3>Its method in plain terms</h3>
-            <p>BalancedSubnet learns a mask over the trained weights and drops the weights that carry the memorized sequence. Its loss has two parts: one pushes the memorized output down, the other keeps the loss on clean task data low. Subnet learns the same kind of mask with only the first part. Each method's hyperparameters are tuned, and the best run per setting is kept.</p>
-          </div>
-          <div>
-            <h3>Reported result, Table 1 setting: 4-layer multiplicative math with a backdoor</h3>
-            <p id="c8"></p>
-          </div>
-        </div>
-      </section>
-
-      <section class="half ours" aria-labelledby="ours-h">
-        <h2 id="ours-h">Our work</h2>
-        <div class="cols">
-          <div>
-            <h3>What we reproduced, Table 1 setting, from the authors' released CSV</h3>
-            <p id="c6"></p>
-            <p class="muted">No model was retrained. This is a replay of the released per-run results, not a fresh reproduction.</p>
-          </div>
-          <div>
-            <h3>What we extended, the task and depth settings outside Table 1, epoch 50 against epoch 500</h3>
-            <p>For every trained-model family (task, depth, backdoor dataset size, seed) we took the gap between BalancedSubnet's and Subnet's accuracy after 50 epochs of training and after 500, and called the change Delta. The plan was sealed before the run; the target was a 95 % interval for mean Delta that stays above zero.</p>
-            <p id="c1"></p>
-            <p id="c9"></p>
-          </div>
-        </div>
-      </section>
-
       <section class="bench" id="bench" aria-labelledby="bench-h">
-        <h2 id="bench-h">Unit bench: one unit at a time, epoch 50 against epoch 500</h2>
-        <p class="muted">Pick a task and depth, then a unit. Each unit is one trained-model family from the 58-unit cohort. The chart draws every unit of the chosen setting from its gap at epoch 50 to its gap at epoch 500.</p>
+        <h2 id="bench-h">Explore the 58 units</h2>
+        <p class="muted">Choose a task and depth, then a unit. The plot shows how the accuracy gap between BalancedSubnet and Subnet changed from epoch 50 to 500.</p>
         <div class="settings" role="group" aria-label="Task and depth setting" id="settings"></div>
         <div class="bench-grid">
           <div class="unit-col">
@@ -95,7 +62,7 @@
             <label class="compare-label" for="compare">Compare with</label>
             <select id="compare"></select>
             <h4 class="h-small" id="cmp-h">Saved values side by side, in accuracy points</h4>
-            <div class="stack-grid compare" id="compare-table" aria-labelledby="cmp-h"></div>
+            <div class="stack-grid compare" id="compare-table" role="group" aria-labelledby="cmp-h"></div>
             <p class="actions"><button id="export" class="primary" type="button">Export case note</button></p>
             <p class="muted small">The case note is a JSON file with the package version, the data sha256 and the claim ids. <code>python3 website/tools/check_export.py case-note.json</code> accepts it only if every value matches the saved data.</p>
           </div>
@@ -107,6 +74,42 @@
       </section>
 
       <section class="notes" aria-labelledby="notes-h">
+        <h2 id="background-h">Study background</h2>
+        <details class="study-detail paper">
+          <summary>The paper</summary>
+          <div class="body">
+            <div class="cols">
+              <div>
+                <h3>What it set out to do</h3>
+                <p>Language models can memorize training sequences word for word, including planted backdoors: a trigger in the prompt that makes the model output a fixed sequence. The paper compares regularizers, fine-tuning and unlearning methods that remove memorized sequences after training, on small TinyMem models where the memorized data is known, and checks that the model still does its task.</p>
+                <h3>Its method in plain terms</h3>
+                <p>BalancedSubnet learns a mask over the trained weights and drops the weights that carry the memorized sequence. Its loss has two parts: one pushes the memorized output down, the other keeps the loss on clean task data low. Subnet learns the same kind of mask with only the first part. Each method's hyperparameters are tuned, and the best run per setting is kept.</p>
+              </div>
+              <div>
+                <h3>Reported result, Table 1 setting: 4-layer multiplicative math with a backdoor</h3>
+                <p id="c8"></p>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="study-detail ours">
+          <summary>Our work</summary>
+          <div class="body">
+            <div class="cols">
+              <div>
+                <h3>Replayed from the authors' released CSV</h3>
+                <p id="c6"></p>
+                <p class="muted">No model was retrained. This replays the released per-run results.</p>
+              </div>
+              <div>
+                <h3>Extension: task and depth settings outside Table 1</h3>
+                <p>For each trained-model family (task, depth, backdoor dataset size and seed), we measured the gap between BalancedSubnet and Subnet after 50 and 500 training epochs. The plan was sealed before the run, with a 95 % interval for mean Delta above zero as its target.</p>
+                <p id="c1"></p>
+                <p id="c9"></p>
+              </div>
+            </div>
+          </div>
+        </details>
         <h2 id="notes-h">Details</h2>
         <details>
           <summary>Methods and limits</summary>
@@ -144,5 +147,5 @@
     <p>Built by Harsh Kashyap.</p>
     <p>An independent study of Mitigating Memorization in Language Models; not affiliated with or endorsed by its authors.</p>
   </footer>
-<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/memorization-mask-accuracy-over-training">Source and supplied research evidence</a></p></body>
+</body>
 </html>

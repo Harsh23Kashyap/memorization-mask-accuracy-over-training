@@ -98,7 +98,7 @@ details .body { padding: 0.5rem 0 1rem; }
 #status[aria-busy="false"] { font-size: 0.9375rem; margin: 0 0 0.5rem; }
 
 @media (max-width: 60rem) { .lead, .bench-grid { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 40rem) { .masthead, main, footer { padding-left: 1rem; padding-right: 1rem; } td { white-space: normal; } }
+@media (max-width: 40rem) { .masthead, main, footer { padding-left: 1rem; padding-right: 1rem; } td { white-space: normal; } .lead .actions { display: none; } }
 @media print { .walk, #export, .settings { display: none; } details { display: block; } }
 .compare { margin-bottom: 1rem; }
 .cmp { border-top: 1px solid var(--hair); padding-top: 0.5rem; }
